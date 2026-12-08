@@ -24,6 +24,10 @@ Components
   border-radius: 0.3em;
 }
 
+.button:hover {
+  background-color: #544f4f;
+}
+
 /* 
 
 Hero
@@ -72,15 +76,26 @@ Search
 }
 
 .search__input {
-  color: #fff;
+  color: #242424;
+  border: 0.05em solid #242424;
   height: 2.7em;
   padding: 0 1em;
-  border: none;
   border-radius: 6px;
 }
 
+.search__input:hover {
+  color: #fff;
+  background-color: #242424;
+}
+
+.search__input:focus-visible {
+  color: #fff;
+  background-color: #242424;
+}
+
 .search__input::placeholder {
-  color: #c6c2c2;
+  color: #b8b3b3;
+  letter-spacing: 0.1em;
 }
 
 @media (max-width: 630px) {
