@@ -70,6 +70,10 @@ button:focus-visible {
   background-color: #544f4f;
 }
 
+ol {
+  list-style: none;
+}
+
 @media (max-width: 480px) {
   html {
     font-size: 12px;
