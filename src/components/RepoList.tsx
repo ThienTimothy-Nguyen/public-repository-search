@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import RepoCard from "./RepoCard";
-import type { Repo } from "../types/repository";
+import type { Repo } from "../schemas/repository";
 
 interface RepoListProps {
   repos: Repo[],

@@ -2,19 +2,24 @@ import { useQuery } from '@tanstack/react-query';
 import './App.css';
 import RepoList from './components/RepoList';
 import Button from './ui/Button';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { HttpError } from './errors/HttpError';
 import { debounce } from './utils/debounce';
+import { RepoSearchSchema } from './schemas/repository';
+import z from 'zod';
 
 function App() {
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  const debouncedSetQuery = debounce(setQuery, 500)
+  const debouncedSetQuery = useMemo(
+    () => debounce(setQuery, 500),
+    [setQuery]
+  )
   const { isLoading, isPending, error, data } = useQuery({
     queryKey: ['repos', { query, page }],
     enabled: !!query,
-    refetchInterval: 10_000,
-    staleTime: 10_000,
+    staleTime: 60_000,
+    retry: false,
     queryFn: async () => {
       const res = await fetch(
         `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&page=${page}&per_page=10`,
@@ -26,13 +31,13 @@ function App() {
       );
 
       if (!res.ok) {
-        throw new HttpError(`Failed to fetch the data`, res.status);
+        throw new HttpError(`Failed to fetch the data: status ${res.status}`, res.status);
       };
 
-      return res.json()
+      return RepoSearchSchema.parse(await res.json());
     },
   });
-  console.log(isPending ? "...loading" : data.items)
+
   return (
     <main>
       <section className='container'>
@@ -77,7 +82,11 @@ function App() {
               <p className='row' role='status'>Enter a repository name to start searching...</p>
             )
           ) : error ? (
-            <p className='row' role='status'>{error.message}</p>
+            <p className='row' role='status'>
+              {error instanceof HttpError ? error.message
+                : error instanceof z.ZodError ? "Invalid response"
+                : "Unexpected error occurred"}
+            </p>
           ) : (
             <div className='row'>
               <h3>Search result for <em>{query}</em></h3>
