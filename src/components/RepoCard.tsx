@@ -1,20 +1,5 @@
 import { type Repo } from "../schemas/repository";
 
-// export const RepoOwnerSchema = z.object({
-//   id: z.number(),
-//   login: z.string(), // name of the owner
-//   avatar_url: z.string(),
-//   type: z.string(),
-//   html_url: z.string(),
-// });
-
-// export const RepoSchema = z.object({
-//   id: z.number(),
-//   full_name: z.string(),
-//   html_url: z.string(),
-//   owner: RepoOwnerSchema,
-// });
-
 export default function RepoCard({ 
   repo,
 }: {
@@ -48,7 +33,7 @@ export default function RepoCard({
             target="_blank"
             className="repocard__info"
           >
-            {fullName} | {repo.description}
+            {fullName} {repo.description ? `| ${repo.description}` : ""}
           </a>
         </section>
     </article>

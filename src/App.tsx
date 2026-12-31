@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import './App.css';
 import RepoList from './components/RepoList';
 import Button from './ui/Button';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { HttpError } from './errors/HttpError';
 import { debounce } from './utils/debounce';
 import { RepoSearchSchema } from './schemas/repository';
@@ -13,7 +13,6 @@ function App() {
   const perPage = 10;
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
   const debouncedSetQuery = useMemo(
     () => debounce((q: string) => {
       setQuery(q);
@@ -62,10 +61,6 @@ function App() {
 
   const totalItems = Math.min(1000, data?.total_count ?? 0);
   const maxPage = Math.ceil(totalItems / perPage);
-
-  if (error instanceof z.ZodError) {
-    console.log("Validation issues:", error.issues);
-  }
 
   return (
     <main>
@@ -176,7 +171,6 @@ function App() {
             <input 
               id="result-page"
               disabled
-              ref={inputRef}
               className="repo-page__input"
               value={page}
               type="number"
