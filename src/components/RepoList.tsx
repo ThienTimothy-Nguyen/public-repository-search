@@ -1,21 +1,19 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
 import RepoCard from "./RepoCard";
 import type { Repo } from "../schemas/repository";
 
 interface RepoListProps {
   repos: Repo[],
+  query: string,
   page: number,
   setPage: Dispatch<SetStateAction<number>> 
-}
+};
 
 export default function RepoList({
-  repos, 
-  page,
-  setPage, 
+  repos,
 }: RepoListProps) {
   return (
-    <div className="">
-      <ol className="">
+      <ol className="repolist__list">
         {
           repos.map(repo => (
             <li key={repo.id}>
@@ -24,11 +22,5 @@ export default function RepoList({
           ))  
         }
       </ol>
-      <input 
-        type="number"
-        value={page} 
-        onChange={(event) => setPage(Number(event.target.value))} 
-      />
-    </div>
-  )
-}
+  );
+};
