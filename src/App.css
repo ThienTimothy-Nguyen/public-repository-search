@@ -8,7 +8,20 @@ Components
   width: 100%;
   margin: 0 auto;
   padding: 0 1rem;
-  max-width:  1920px;
+  max-width:  1023px;
+}
+
+.row--repolist {
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.row--repo-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .container {
@@ -24,8 +37,16 @@ Components
   border-radius: 0.3em;
 }
 
+.button:disabled:hover {
+  background-color: #242424;
+}
+
 .button:hover {
-  background-color: #544f4f;
+  background-color: #084f3b;
+}
+
+.button:focus-visible {
+  background-color: #084f3b;
 }
 
 /* 
@@ -65,7 +86,7 @@ Search
 
 .search__wrapper--test-field {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(9em, auto));
   gap: 0.4em;
   width: 100%;
 }
@@ -96,6 +117,109 @@ Search
 .search__input::placeholder {
   color: #b8b3b3;
   letter-spacing: 0.1em;
+}
+
+.query {
+  color: #23d762;
+  font-weight: 400;
+}
+
+/* 
+
+Repo
+
+*/
+
+.repolist__wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.repolist__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 100%;
+}
+
+.repo-page__wrapper {
+  background-color: #fff;
+  color: #242424;
+  padding: 0.5em 1em;
+  border-radius: 0.3em;
+  max-width: fit-content;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.repo-page__input {
+  font-size: 0.85rem;
+  text-align: center;
+  width: 2.5em;
+  padding: 0.1em 0.1em;
+  border-radius: 0.2em;
+  border: 0.05em solid #242424;
+}
+
+/* 
+
+RepoCard
+
+*/
+
+.repocard__wrapper {
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  background-color: #0f0e0e;
+  padding: 0.8em;
+  width: 100%;
+  border-radius: 16px;
+}
+
+.repocard__wrapper-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.repocard__profile-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.8em;
+}
+
+.repocard__profile-pic-wrapper {
+  width: 2.5em;
+  height: 2.5em;
+  display: flex;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.repocard__profile-pic {
+  width: 100%;
+}
+
+.repocard__info {
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.repocard__info:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 630px) {
